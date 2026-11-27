@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # 26 Nov 2026: the live site is the company cPanel (erp.asg.com.pk, deployed by GitHub Actions).
+  # Netlify no longer builds on push, so no Netlify credits are used. It keeps its last deploy as a backup.
+  # To build here again for one push, change this line back to the git diff check. Exit 0 = skip.
+  ignore = "exit 0"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Test branch = alag preview link (live data se pehle check)
+[context.test.environment]
+  VITE_BANNER = "TEST"
